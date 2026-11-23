@@ -29,6 +29,7 @@ end
 vim.filetype.add({
 	extension = {
 		dae = "dae",
+		mcpp = "mcpp"
 	},
 	vim.api.nvim_create_autocmd("TermOpen", {
 		group = vim.api.nvim_create_augroup("custom-terminal-keymaps", { clear = true }),

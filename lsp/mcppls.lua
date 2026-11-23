@@ -13,7 +13,7 @@ end
 return {
 	name = "mcppls",
 	cmd = { "mcppls", "serve" },
-	filetypes = { "cpp", "c", "h", "hpp" },
+	filetypes = { "mcpp" },
 	offsetEncoding = { "utf-8" },
 	init_options = {
 		conflictArbitration = "client",
