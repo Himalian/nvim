@@ -10,6 +10,13 @@ return {
 					backgrounds = colors.headings.backgrounds,
 					foregrounds = colors.headings.foregrounds,
 				},
+				overrides = {
+					buftype = {
+						nofile = {
+							enabled = false,
+						},
+					},
+				},
 			}
 		end)(),
 		ft = { "markdown", "Avante" },
