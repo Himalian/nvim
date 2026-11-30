@@ -2,7 +2,7 @@ return {
 	{
 		-- 如果您有 lazy=true，请确保正确设置
 		"MeanderingProgrammer/render-markdown.nvim",
-		opts = (function()
+		opts = function()
 			local colors = require("config.colors")
 			return {
 				file_types = { "markdown", "Avante" },
@@ -10,15 +10,12 @@ return {
 					backgrounds = colors.headings.backgrounds,
 					foregrounds = colors.headings.foregrounds,
 				},
-				overrides = {
-					buftype = {
-						nofile = {
-							enabled = false,
-						},
-					},
-				},
+				ignore = function(buf)
+					local buftype = vim.api.nvim_get_option_value("buftype", { buf = buf })
+					return buftype == "nofile"
+				end,
 			}
-		end)(),
+		end,
 		ft = { "markdown", "Avante" },
 	},
 	{
