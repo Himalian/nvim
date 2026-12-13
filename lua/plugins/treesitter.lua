@@ -22,6 +22,8 @@ return {
 				indent = { enable = true },
 			})
 
+			vim.treesitter.language.register("cpp", "mcpp")
+
 			-- Enable highlighting per filetype (no longer automatic)
 			vim.api.nvim_create_autocmd("FileType", {
 				pattern = "*",

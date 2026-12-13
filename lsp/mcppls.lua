@@ -18,6 +18,12 @@ return {
 	init_options = {
 		conflictArbitration = "client",
 	},
+	capabilities = {
+		textDocument = {
+			semanticTokens = vim.NIL,
+		},
+	},
+
 	on_attatch = function(client)
 		client.server_capabilities.semanticTokensProvider = nil
 	end,
