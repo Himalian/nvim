@@ -1,6 +1,5 @@
 return {
 	{
-		-- 如果您有 lazy=true，请确保正确设置
 		"MeanderingProgrammer/render-markdown.nvim",
 		opts = function()
 			local colors = require("config.colors")
@@ -12,11 +11,17 @@ return {
 				},
 				ignore = function(buf)
 					local buftype = vim.api.nvim_get_option_value("buftype", { buf = buf })
-					return buftype == "nofile"
+					if buftype == "nofile" then
+						return true
+					end
+					local win = vim.fn.bufwinid(buf)
+					if win ~= -1 and vim.api.nvim_win_get_config(win).relative ~= "" then
+						return true
+					end
+					return false
 				end,
 			}
 		end,
-		ft = { "markdown", "Avante" },
 	},
 	{
 		"OXY2DEV/markview.nvim",
