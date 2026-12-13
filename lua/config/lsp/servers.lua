@@ -8,6 +8,24 @@ function M.setup()
 			end
 		end,
 	})
+	vim.lsp.config("clice", {
+		on_init = function(client, _)
+			local orig_request = client.request
+			client.request = function(self, method, params, handler, bufnr)
+				if method == "textDocument/signatureHelp" and type(handler) == "function" then
+					local orig_handler = handler
+					handler = function(err, result, ctx, config)
+						-- Ignore ContentModified error
+						if err and (err.code == -32801 or err.code_name == "ContentModified") then
+							return
+						end
+						return orig_handler(err, result, ctx, config)
+					end
+				end
+				return orig_request(self, method, params, handler, bufnr)
+			end
+		end,
+	})
 	vim.lsp.enable({
 		-- "clangd",
 		"mcppls",
