@@ -122,18 +122,19 @@ return {
 	{
 		"Sunrisepeak/mcpp-language-server",
 		event = "User ProjectEnter mcpp.toml",
-		cond = false,
+		cond = true,
 		config = function(plugin)
 			vim.opt.rtp:append(plugin.dir .. "/editors/nvim")
 			require("mcppls").setup({
-			-- Automatically stop clangd/ccls on buffers mcppls also serves
+				filetypes = { "mcpp" },
+				-- Automatically stop clangd/ccls on buffers mcppls also serves
 				disable_conflicting = true,
 				detect_conflicts = true,
 				semantic_tokens_modules = true,
 
 				init_options = {
 					-- Limit background workers to prevent maxing out CPU cores
-					["engine.workers"] = "2",
+					["engine.workers"] = "4",
 
 					-- Disable aggressive background implementation indexing to save CPU
 					["index.primeImplementationUnits"] = "off",

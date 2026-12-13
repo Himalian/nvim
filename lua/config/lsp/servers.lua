@@ -28,7 +28,7 @@ function M.setup()
 	})
 	vim.lsp.enable({
 		-- "clangd",
-		"mcppls",
+		-- "mcppls",
 		"clice",
 		"lua_ls",
 		"pwsh",
