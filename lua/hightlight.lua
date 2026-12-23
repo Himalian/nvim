@@ -72,7 +72,11 @@ local highlights = {
 	-- lua
 	luaTable = { fg = "#4ec9b0" },
 
-	-- Typescript
+	-- Typescript / TSX
+	["@tag.builtin.tsx"] = { fg = "#569CD6", italic = true }, -- 原生 HTML 标签，如 <div>, <p>, <table>
+	["@tag.tsx"] = { fg = "#4EC9B0", italic = true }, -- 自定义 React 组件，如 <Button />
+	["@tag.attribute.tsx"] = { fg = "#9cdcfe", italic = true }, -- 标签属性名，如 className, onClick
+	["@tag.delimiter.tsx"] = { fg = "#808080", italic = true }, -- 尖括号和斜杠，如 <, >, />
 }
 
 local function reload_highlight()
