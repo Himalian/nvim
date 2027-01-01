@@ -5,7 +5,4 @@ return {
 	cmd = { "ty", "server" },
 	filetypes = { "python" },
 	root_markers = { ".git", "pyproject.toml", "pixi.toml", "uv.toml", "uv.lock", "pixi.lock" },
-	init_options = {
-		settings = {},
-	},
 }
