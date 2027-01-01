@@ -34,7 +34,7 @@ function M.setup()
 		"pwsh",
 		"gopls",
 		"sourcekit-lsp",
-		"basedpyright",
+		-- "basedpyright",
 		"cue",
 		"nu",
 		"nil",

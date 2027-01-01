@@ -1,5 +1,7 @@
 local M = {}
 
+
+--- @type MasonLspconfigSettings
 M.opts = {
 	automatic_enable = {
 		-- The following servers are manually configured
@@ -19,7 +21,7 @@ M.opts = {
 		},
 	},
 	ensure_installed = {
-		"basedpyright",
+		"pyrefly",
 		"lua_ls",
 		"ruff",
 	},
